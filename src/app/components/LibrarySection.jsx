@@ -1,4 +1,6 @@
-import { useMemo, useClient } from 'react';
+'use client';
+
+import { useMemo, useState } from 'react';
 import LibraryToolbar from './LibraryToolbar';
 import ShowCard from './ShowCard';
 
