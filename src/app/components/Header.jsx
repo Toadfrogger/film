@@ -1,23 +1,70 @@
+import Link from 'next/link';
+import { navLinks } from '../data/tvClub';
+
 export default function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-xl shadow-[0_4px_20px_rgba(244,114,182,0.12)]">
-      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-5 lg:px-14">
-        <div className="flex shrink-0 items-center gap-4">
-          <a href="#" className="flex items-center gap-2 font-headline-md text-2xl font-extrabold tracking-tight text-primary">
-            <span className="animate-pulse text-[28px]">✧</span> TV CLUB
-          </a>
-          <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-purple-700 xl:inline">v2.4 · 2000s edition</span>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_20px_rgba(244,114,182,0.12)]">
+      <div className="h-20 w-full px-margin-desktop flex items-center justify-between gap-space-md">
+        <div className="flex items-center gap-space-md flex-shrink-0">
+          <div className="flex items-center gap-space-xs">
+            <span className="material-symbols-outlined text-primary text-[28px] animate-pulse">
+              auto_awesome
+            </span>
+            <Link href="/" className="font-headline-md text-headline-md text-primary tracking-tight">
+              TV CLUB
+            </Link>
+          </div>
+          <div className="hidden xl:flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low shadow-[inset_0_1px_2px_rgba(255,255,255,0.9)]">
+            <span className="font-label-sm text-label-sm text-tertiary uppercase">
+              v2.4 2000s edition
+            </span>
+          </div>
         </div>
-        <nav className="hidden items-center gap-1 rounded-full bg-slate-100/80 p-1 lg:flex">
-          {['Dashboard', 'My Library', 'Currently Watching', 'Statistics', 'Watch Diary'].map((item, i) => (
-            <a key={item} href="#" className={`rounded-full px-4 py-2 text-xs font-bold transition ${i === 1 ? 'bg-pink-300 text-pink-950 shadow-inner' : 'text-slate-600 hover:text-pink-700'}`}>{item}</a>
+
+        <nav className="hidden lg:flex items-center gap-space-xs p-1 rounded-full bg-surface-container-low/70 backdrop-blur-md shadow-[inset_0_1px_3px_rgba(0,0,0,0.04)]">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              aria-current={link.active ? 'page' : undefined}
+              className={
+                link.active
+                  ? 'px-space-md py-1.5 font-label-md transition-all bg-primary-container text-on-primary-container rounded-full shadow-[inset_0_2px_2px_rgba(255,255,255,0.6)]'
+                  : 'px-space-md py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all'
+              }
+            >
+              {link.label}
+            </Link>
           ))}
         </nav>
-        <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden rounded-full bg-purple-100 px-4 py-2 text-xs font-bold text-purple-800 2xl:block">▶ Watching: Gilmore Girls · 11:42 PM ♡</div>
-          <div className="flex items-center gap-2 rounded-full bg-slate-100 p-1 pr-3">
-            <div className="grid h-8 w-8 place-items-center rounded-full bg-primary text-white">☺</div>
-            <span className="hidden text-xs font-bold text-slate-700 md:inline">Y2K_Darling</span>
+
+        <div className="flex items-center gap-space-sm flex-shrink-0">
+          <div className="relative hidden sm:flex items-center">
+            <div className="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant shadow-[inset_0_2px_4px_rgba(30,27,75,0.05)]">
+              <span className="material-symbols-outlined text-primary text-[18px]">search</span>
+              <span className="font-body-sm text-body-sm text-on-surface-variant">TMDB Search...</span>
+              <kbd className="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">
+                Ctrl+K
+              </kbd>
+            </div>
+          </div>
+
+          <div className="hidden 2xl:flex items-center gap-space-sm px-space-md py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed shadow-[0_2px_8px_rgba(123,65,180,0.15)]">
+            <span className="material-symbols-outlined text-[16px] text-tertiary animate-spin">
+              play_circle
+            </span>
+            <span className="font-label-sm text-label-sm font-bold">Watching: Gilmore Girls</span>
+            <span className="w-1 h-1 rounded-full bg-tertiary" />
+            <span className="font-label-sm text-label-sm">11:42 PM ♡</span>
+          </div>
+
+          <div className="flex items-center gap-space-xs p-1 pr-space-md rounded-full bg-surface-container-low shadow-[inset_0_1px_2px_rgba(255,255,255,0.9)]">
+            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_4px_10px_rgba(164,48,115,0.35)]">
+              <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+            </div>
+            <span className="hidden md:inline font-label-md text-label-md text-on-surface">
+              Y2K_Darling
+            </span>
           </div>
         </div>
       </div>
