@@ -1,0 +1,43 @@
+
+export const initialMovies = [
+  {
+    id: 1,
+    title: "Interstellar",
+    release_year: 2014,
+    genre: "Science fiction",
+    poster_url: "/posters/interstellar.jpg",
+    status: "watched",
+    rating: 9,
+    is_favourite: true,
+  },
+  {
+    id: 2,
+    title: "La La Land",
+    release_year: 2016,
+    genre: "Romance",
+    poster_url: "/posters/lalaland.jpg",
+    status: "watchlist",
+    rating: null,
+    is_favourite: false,
+  },
+  {
+    id: 3,
+    title: "Spirited Away",
+    release_year: 2001,
+    genre: "Animation",
+    poster_url: "/posters/spiritedaway.jpg",
+    status: "watched",
+    rating: 10,
+    is_favourite: true,
+  },
+  {
+    id: 4,
+    title: "The Grand Budapest Hotel",
+    release_year: 2014,
+    genre: "Comedy",
+    poster_url: "/posters/budapest.jpg",
+    status: "watchlist",
+    rating: null,
+    is_favourite: false,
+  },
+];

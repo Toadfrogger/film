@@ -1,24 +1,38 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer base {
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    overscroll-behavior: none;
-  }
-  main > :first-child {
-    margin-top: 0 !important;
-  }
-  main > :last-child {
-    margin-bottom: 0 !important;
-  }
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f8f5ff;
+  --color-primary: #7955a6;
+  --color-lavender: #ead9fb;
+  --color-accent: #f5c9db;
+  --color-ink: #29243b;
+  --color-muted: #8973a0;
+  --color-outline: #ded2ed;
+}
+
+body {
+  background: #f8f5ff;
+  color: #29243b;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+::selection {
+  background: #ead9fb;
+  color: #7955a6;
 }
 
 ::-webkit-scrollbar {
-  display: none;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9b3e1;
+  border-radius: 10px;
 }
