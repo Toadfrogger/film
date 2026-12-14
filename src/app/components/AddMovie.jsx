@@ -16,6 +16,8 @@ export default function AddMovie({ onAdd }) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   function handleChange(e) {
     setForm(prev => ({
@@ -24,23 +26,32 @@ export default function AddMovie({ onAdd }) {
     }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (!form.title.trim()) return;
 
-    onAdd({
-      ...form,
-      title: form.title.trim(),
-      release_year: form.release_year
-        ? Number(form.release_year)
-        : null,
-      rating: null,
-      is_favourite: false,
-    });
+    setIsSubmitting(true);
+    setSubmitError("");
 
-    setForm(initialForm);
-    setIsOpen(false);
+    try {
+      await onAdd({
+        ...form,
+        title: form.title.trim(),
+        release_year: form.release_year
+          ? Number(form.release_year)
+          : null,
+        rating: null,
+        is_favourite: false,
+      });
+
+      setForm(initialForm);
+      setIsOpen(false);
+    } catch (error) {
+      setSubmitError(error.message || "Could not save the movie.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const inputStyle =
@@ -96,6 +107,11 @@ export default function AddMovie({ onAdd }) {
               onSubmit={handleSubmit}
               className="space-y-4"
             >
+              {submitError && (
+                <p role="alert" className="text-sm text-red-700">
+                  {submitError}
+                </p>
+              )}
 
               <label className="block text-sm">
                 Movie title
@@ -167,12 +183,14 @@ export default function AddMovie({ onAdd }) {
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full rounded-xl
                            bg-primary py-3
                            font-medium text-white
-                           hover:opacity-90"
+                           hover:opacity-90 disabled:cursor-not-allowed
+                           disabled:opacity-60"
               >
-                Add to collection
+                {isSubmitting ? "Saving..." : "Add to collection"}
               </button>
 
             </form>
